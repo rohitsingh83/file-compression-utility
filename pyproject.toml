@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "potli"
+version = "1.0.0"
+description = "A file compressor with every algorithm written from scratch"
+requires-python = ">=3.11"
+dependencies = ["numba>=0.66", "numpy>=2"]
+
+[project.scripts]
+potli = "potli.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+include = ["potli*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]

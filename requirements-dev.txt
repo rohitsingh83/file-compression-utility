@@ -1,0 +1,7 @@
+-r requirements.txt
+brotli==1.2.1
+httpx2==2.18.4
+lz4==4.4.5
+pytest==9.2.0
+pytest-xdist==3.9.0
+zstandard==0.26.0

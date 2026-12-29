@@ -1,0 +1,329 @@
+{
+ "cores": 4,
+ "raw": 25165824,
+ "methods": [
+  {
+   "name": "LZ4",
+   "own": true,
+   "size": 14253049,
+   "pack": 146.91,
+   "unpack": 303.63
+  },
+  {
+   "name": "Deflate",
+   "own": true,
+   "size": 10271623,
+   "pack": 8.7,
+   "unpack": 158.01
+  },
+  {
+   "name": "LZ + rANS, quick",
+   "own": true,
+   "size": 10304189,
+   "pack": 10.88,
+   "unpack": 173.54
+  },
+  {
+   "name": "LZ + rANS",
+   "own": true,
+   "size": 9785476,
+   "pack": 3.77,
+   "unpack": 137.23
+  },
+  {
+   "name": "LZ + rANS, best path",
+   "own": true,
+   "size": 9336712,
+   "pack": 0.97,
+   "unpack": 165.97
+  },
+  {
+   "name": "BWT",
+   "own": true,
+   "size": 8051799,
+   "pack": 3.81,
+   "unpack": 3.51
+  },
+  {
+   "name": "Context mixing",
+   "own": true,
+   "size": 7342134,
+   "pack": 0.33,
+   "unpack": 0.32
+  },
+  {
+   "name": "gzip -9",
+   "own": false,
+   "size": 10284584,
+   "pack": 14.29,
+   "unpack": 200.1
+  },
+  {
+   "name": "bzip2 -9",
+   "own": false,
+   "size": 8352811,
+   "pack": 11.23,
+   "unpack": 22.29
+  },
+  {
+   "name": "xz -9",
+   "own": false,
+   "size": 8392208,
+   "pack": 1.75,
+   "unpack": 68.51
+  },
+  {
+   "name": "zstd -3",
+   "own": false,
+   "size": 10238603,
+   "pack": 157.54,
+   "unpack": 799.69
+  },
+  {
+   "name": "zstd -19",
+   "own": false,
+   "size": 8947772,
+   "pack": 1.97,
+   "unpack": 630.75
+  },
+  {
+   "name": "brotli -11",
+   "own": false,
+   "size": 8443646,
+   "pack": 0.44,
+   "unpack": 203.49
+  }
+ ],
+ "files": {
+  "dickens": {
+   "raw": 2097152,
+   "LZ4": 1292141,
+   "Deflate": 800068,
+   "LZ + rANS, quick": 792532,
+   "LZ + rANS": 726131,
+   "LZ + rANS, best path": 675161,
+   "BWT": 554971,
+   "Context mixing": 486138,
+   "gzip -9": 800176,
+   "bzip2 -9": 591563,
+   "xz -9": 622716,
+   "zstd -3": 756500,
+   "zstd -19": 628749,
+   "brotli -11": 615998
+  },
+  "mozilla": {
+   "raw": 2097152,
+   "LZ4": 1662279,
+   "Deflate": 1622042,
+   "LZ + rANS, quick": 1607303,
+   "LZ + rANS": 1597478,
+   "LZ + rANS, best path": 1592193,
+   "BWT": 1622945,
+   "Context mixing": 1576556,
+   "gzip -9": 1619647,
+   "bzip2 -9": 1625047,
+   "xz -9": 1590428,
+   "zstd -3": 1608654,
+   "zstd -19": 1582559,
+   "brotli -11": 1572412
+  },
+  "mr": {
+   "raw": 2097152,
+   "LZ4": 1167992,
+   "Deflate": 710574,
+   "LZ + rANS, quick": 709089,
+   "LZ + rANS": 680104,
+   "LZ + rANS, best path": 648600,
+   "BWT": 451222,
+   "Context mixing": 424577,
+   "gzip -9": 709224,
+   "bzip2 -9": 465101,
+   "xz -9": 535248,
+   "zstd -3": 685700,
+   "zstd -19": 610713,
+   "brotli -11": 548781
+  },
+  "nci": {
+   "raw": 2097152,
+   "LZ4": 391566,
+   "Deflate": 203882,
+   "LZ + rANS, quick": 229939,
+   "LZ + rANS": 186170,
+   "LZ + rANS, best path": 151453,
+   "BWT": 113731,
+   "Context mixing": 112184,
+   "gzip -9": 200722,
+   "bzip2 -9": 127790,
+   "xz -9": 135268,
+   "zstd -3": 197298,
+   "zstd -19": 136083,
+   "brotli -11": 126224
+  },
+  "ooffice": {
+   "raw": 2097152,
+   "LZ4": 1484871,
+   "Deflate": 1141245,
+   "LZ + rANS, quick": 1127599,
+   "LZ + rANS": 1071677,
+   "LZ + rANS, best path": 1019249,
+   "BWT": 984741,
+   "Context mixing": 863852,
+   "gzip -9": 1148085,
+   "bzip2 -9": 1019072,
+   "xz -9": 929452,
+   "zstd -3": 1159987,
+   "zstd -19": 981726,
+   "brotli -11": 944261
+  },
+  "osdb": {
+   "raw": 2097152,
+   "LZ4": 1001188,
+   "Deflate": 764691,
+   "LZ + rANS, quick": 743962,
+   "LZ + rANS": 717154,
+   "LZ + rANS, best path": 678275,
+   "BWT": 534654,
+   "Context mixing": 512275,
+   "gzip -9": 767779,
+   "bzip2 -9": 590944,
+   "xz -9": 613624,
+   "zstd -3": 732338,
+   "zstd -19": 670769,
+   "brotli -11": 609351
+  },
+  "reymont": {
+   "raw": 2097152,
+   "LZ4": 1105965,
+   "Deflate": 572557,
+   "LZ + rANS, quick": 641386,
+   "LZ + rANS": 566753,
+   "LZ + rANS, best path": 505983,
+   "BWT": 353342,
+   "Context mixing": 344824,
+   "gzip -9": 572197,
+   "bzip2 -9": 389800,
+   "xz -9": 437692,
+   "zstd -3": 611326,
+   "zstd -19": 446762,
+   "brotli -11": 441400
+  },
+  "samba": {
+   "raw": 2097152,
+   "LZ4": 864372,
+   "Deflate": 612216,
+   "LZ + rANS, quick": 576691,
+   "LZ + rANS": 538749,
+   "LZ + rANS, best path": 507505,
+   "BWT": 481112,
+   "Context mixing": 401966,
+   "gzip -9": 609137,
+   "bzip2 -9": 509398,
+   "xz -9": 462884,
+   "zstd -3": 557150,
+   "zstd -19": 473824,
+   "brotli -11": 453979
+  },
+  "sao": {
+   "raw": 2097152,
+   "LZ4": 1842511,
+   "Deflate": 1530515,
+   "LZ + rANS, quick": 1546979,
+   "LZ + rANS": 1535586,
+   "LZ + rANS, best path": 1492183,
+   "BWT": 1411106,
+   "Context mixing": 1193296,
+   "gzip -9": 1532040,
+   "bzip2 -9": 1421495,
+   "xz -9": 1278852,
+   "zstd -3": 1591701,
+   "zstd -19": 1445848,
+   "brotli -11": 1329824
+  },
+  "webster": {
+   "raw": 2097152,
+   "LZ4": 1004055,
+   "Deflate": 611004,
+   "LZ + rANS, quick": 621243,
+   "LZ + rANS": 558579,
+   "LZ + rANS, best path": 514877,
+   "BWT": 411762,
+   "Context mixing": 362824,
+   "gzip -9": 609377,
+   "bzip2 -9": 445427,
+   "xz -9": 478792,
+   "zstd -3": 616879,
+   "zstd -19": 485236,
+   "brotli -11": 469943
+  },
+  "x-ray": {
+   "raw": 2097152,
+   "LZ4": 1891017,
+   "Deflate": 1415636,
+   "LZ + rANS, quick": 1369097,
+   "LZ + rANS": 1326004,
+   "LZ + rANS, best path": 1297717,
+   "BWT": 949294,
+   "Context mixing": 893016,
+   "gzip -9": 1432794,
+   "bzip2 -9": 970518,
+   "xz -9": 1082460,
+   "zstd -3": 1418874,
+   "zstd -19": 1258226,
+   "brotli -11": 1114557
+  },
+  "xml": {
+   "raw": 2097152,
+   "LZ4": 545092,
+   "Deflate": 287193,
+   "LZ + rANS, quick": 338369,
+   "LZ + rANS": 281091,
+   "LZ + rANS, best path": 253516,
+   "BWT": 182919,
+   "Context mixing": 170626,
+   "gzip -9": 283406,
+   "bzip2 -9": 196656,
+   "xz -9": 224792,
+   "zstd -3": 302196,
+   "zstd -19": 227277,
+   "brotli -11": 216916
+  }
+ },
+ "folders": [
+  {
+   "name": "Potli, quick",
+   "size": 10337767,
+   "seconds": 1.0
+  },
+  {
+   "name": "Potli, balanced",
+   "size": 8373048,
+   "seconds": 3.1
+  },
+  {
+   "name": "Potli, smallest",
+   "size": 7425773,
+   "seconds": 29.7
+  },
+  {
+   "name": "tar + gzip -9",
+   "size": 10293472,
+   "seconds": 1.7
+  },
+  {
+   "name": "tar + xz -9",
+   "size": 8371496,
+   "seconds": 13.0
+  },
+  {
+   "name": "tar + zstd -19, 4 threads",
+   "size": 8934520,
+   "seconds": 11.1
+  }
+ ],
+ "messages": {
+  "raw": 202422,
+  "alone": 204422,
+  "gzip": 159353,
+  "dictionary": 62334
+ }
+}
