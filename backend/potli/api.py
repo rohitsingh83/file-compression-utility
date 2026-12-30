@@ -187,8 +187,10 @@ def info() -> dict:
 @app.post("/api/pack")
 def start(files: Annotated[list[UploadFile] | None, File()] = None, paths: Annotated[str, Form()] = "[]",
           goal: Annotated[str, Form()] = "balanced", megabits: Annotated[float, Form()] = 0,
-          limit: Annotated[int, Form()] = 0, spare: Annotated[bool, Form()] = False) -> dict:
-    """Without files, packs the sample folder. `paths` is a JSON list of names, one per file."""
+          limit: Annotated[int, Form()] = 0, spare: Annotated[bool, Form()] = False,
+          stream: Annotated[bool, Form()] = False):
+    """Without files, packs the sample folder. `paths` is a JSON list of names, one per file.
+    With `stream`, the answer stays open and sends the progress, one JSON per line, until the archive is ready."""
     if goal not in ("quick", "balanced", "smallest", "link", "fit"):
         raise HTTPException(422, "Unknown goal.")
     if goal == "link" and not (math.isfinite(megabits) and 0.01 <= megabits <= 100_000):
@@ -228,13 +230,31 @@ def start(files: Annotated[list[UploadFile] | None, File()] = None, paths: Annot
         job = new_job(SAMPLES.name)
     rate: str | float = megabits * 1e6 / 8 if goal == "link" else "balanced" if goal == "fit" else goal
     pool.submit(run, job, sources, empty, rate, limit if goal == "fit" else None, spare)
+    if stream:
+        return StreamingResponse(follow(job), media_type="application/x-ndjson", headers={"X-Accel-Buffering": "no"})
     return {"id": job.id}
+
+
+def follow(job: Job):
+    last = None
+    while True:
+        over = bool(job.result or job.error)  # read first, so the last line has everything
+        now = {"id": job.id, **state(job)}
+        if now != last:
+            last = now
+            yield json.dumps(now) + "\n"
+        if over:
+            return
+        time.sleep(0.1)
+
+
+def state(job: Job) -> dict:
+    return {"stage": job.stage, "done": job.done, "total": job.total, "error": job.error, "result": job.result}
 
 
 @app.get("/api/jobs/{job_id}")
 def progress(job_id: str) -> dict:
-    job = find(job_id)
-    return {"stage": job.stage, "done": job.done, "total": job.total, "error": job.error, "result": job.result}
+    return state(find(job_id))
 
 
 def attachment(name: str) -> dict:
