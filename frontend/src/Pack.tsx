@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { bytes, call, encode64, FileInfo, Info, message, percent, Progress, Result, seconds, trim } from "./api";
+import { useLayoutEffect, useRef, useState } from "react";
+import { archiveFile, bytes, download, encode64, FileInfo, Info, message, pack as send, percent, Progress, Result, seconds, trim } from "./api";
 import { Box, colours, quilt, weave } from "./cloth";
 
 type Goal = "quick" | "balanced" | "smallest" | "link" | "fit";
@@ -78,31 +78,14 @@ export default function Pack({ info, finished }: { info: Info; finished: (id: st
     form.append("spare", String(spare));
     setJob({ stage: mine.length ? "sending" : "starting", done: 0, total: 1, error: "", result: null });
     try {
-      setId((await call<{ id: string }>("pack", form)).id);
+      const done = await send(form, setJob);
+      setId(done);
+      finished(done);
     } catch (e) {
       setJob(undefined);
       setProblem(message(e));
     }
   }
-
-  useEffect(() => {
-    if (!id) return;
-    let live = true;
-    const ask = async () => {
-      try {
-        const p = await call<Progress>("jobs/" + id);
-        if (!live) return;
-        setJob(p);
-        if (p.error) setProblem(p.error);
-        else if (p.result) finished(id);
-        else setTimeout(ask, 250);
-      } catch (e) {
-        if (live) { setJob(undefined); setProblem(message(e)); }
-      }
-    };
-    ask();
-    return () => { live = false; };
-  }, [id]);
 
   const raw = files.reduce((s, f) => s + f.size, 0);
   return (
@@ -145,7 +128,7 @@ export default function Pack({ info, finished }: { info: Info; finished: (id: st
       </section>
       {problem && <p className="problem" role="alert">{problem}</p>}
       <Cloth files={result?.files ?? files} result={result} chosen={chosen} choose={setChosen} over={over} job={busy ? job : undefined} />
-      {result && <Summary result={result} id={id} />}
+      {result && id && <Summary result={result} id={id} fail={setProblem} />}
       <Table files={files} result={result} chosen={chosen} choose={setChosen} />
     </div>
   );
@@ -210,7 +193,7 @@ function sack({ x, y, w, h }: Box): string {
   return `M${p(0.36, 0)}L${p(0.64, 0)}C${p(0.86, 0.04)} ${p(1, 0.3)} ${p(1, 0.6)}C${p(1, 0.9)} ${p(0.92, 1)} ${p(0.76, 1)}L${p(0.24, 1)}C${p(0.08, 1)} ${p(0, 0.9)} ${p(0, 0.6)}C${p(0, 0.3)} ${p(0.14, 0.04)} ${p(0.36, 0)}Z`;
 }
 
-function Summary({ result, id }: { result: Result; id: string }) {
+function Summary({ result, id, fail }: { result: Result; id: string; fail: (text: string) => void }) {
   const { raw, packed, zip } = result;
   return (
     <section className="summary">
@@ -224,7 +207,7 @@ function Summary({ result, id }: { result: Result; id: string }) {
         </p>
       </div>
       <div className="actions">
-        <a className="button" href={`/api/jobs/${id}/file`}>Download</a>
+        <button className="button" onClick={() => archiveFile(id, "file").then(download).catch((e) => fail(message(e)))}>Download</button>
         <a className="button light" href="#open">Look inside</a>
       </div>
     </section>

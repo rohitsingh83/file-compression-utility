@@ -43,6 +43,13 @@ def test_samples():
     assert state["result"]["packed"] < 0.5 * state["result"]["raw"]
 
 
+def test_stream():
+    r = client.post("/api/pack", data={"goal": "quick", "stream": "true"})
+    lines = [json.loads(x) for x in r.text.splitlines()]
+    assert lines[-1]["result"]["packed"] and not any(x["result"] for x in lines[:-1])
+    assert client.get(f"/api/jobs/{lines[-1]['id']}/file").content
+
+
 def test_result_adds_up(packed):
     _, r = packed
     files = {f["name"]: f for f in r["files"]}

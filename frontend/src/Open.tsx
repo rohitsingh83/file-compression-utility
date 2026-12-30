@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { bytes, call, Listing, message, percent, trim } from "./api";
+import { archiveFile, bytes, call, download, hold, Listing, message, onArchive, percent, trim } from "./api";
 
 export default function Open({ id }: { id: string }) {
   const [a, setA] = useState<Listing>();
@@ -20,30 +20,31 @@ export default function Open({ id }: { id: string }) {
     }
     setBusy(false);
   }
-  useEffect(() => { if (id) { setFile(""); act(call<Listing>("archives/" + id)); } }, [id]);
+  useEffect(() => { if (id) { setFile(""); act(onArchive(id, (now) => call<Listing>("archives/" + now))); } }, [id]);
 
   const upload = (f?: File) => {
     if (!f) return;
     const form = new FormData();
     form.append("file", f);
     setFile("");
-    act(call<Listing>("open", form));
+    act(call<Listing>("open", form).then(async (l) => { await hold(l.id); return l; }));
   };
   async function save(name: string) {
     setProblem("");
     try {
-      const r = await fetch(`/api/archives/${a!.id}/file?name=${encodeURIComponent(name)}`);
-      if (!r.ok) throw new Error((await r.json()).detail);
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(await r.blob());
-      link.download = name.split("/").pop()!;
-      link.click();
-      setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+      const r = await archiveFile(a!.id, `file?name=${encodeURIComponent(name)}`);
+      await download(r, name.split("/").pop()!);
       setNote(`Unpacked ${name}. Only ${r.headers.get("X-Blocks-Read")} of ${r.headers.get("X-Blocks")} blocks had to be read.`);
     } catch (e) {
       setProblem(message(e));
     }
   }
+  /** Damage and repair change the file, so the page takes a new copy. */
+  const alter = (how: "damage" | "repair") => onArchive(a!.id, async (now) => {
+    const l = await call<Listing>(`archives/${now}/${how}`, {});
+    await hold(now);
+    return l;
+  });
   const picked = a?.files.find((f) => f.name === file);
   const label = trim(a?.files.map((f) => f.name) ?? []);
   const hurt = (blocks: number[]) => !!a && blocks.some((b) => a.damaged.includes(b));
@@ -64,10 +65,10 @@ export default function Open({ id }: { id: string }) {
               <p>{a.files.length} files, {bytes(a.raw)} packed into {bytes(a.size)} ({percent(a.size, a.raw)}).</p>
             </div>
             <div className="actions">
-              {!a.damaged.length && <a className="button" href={`/api/archives/${a.id}/zip`}>Unpack everything</a>}
-              {a.damaged.length > 0 && a.spare && <button className="button" disabled={busy} onClick={() => act(call<Listing>(`archives/${a.id}/repair`, {}),
+              {!a.damaged.length && <button className="button" onClick={() => archiveFile(a.id, "zip").then(download).catch((e) => setProblem(message(e)))}>Unpack everything</button>}
+              {a.damaged.length > 0 && a.spare && <button className="button" disabled={busy} onClick={() => act(alter("repair"),
                 (l) => l.fixed === l.pieces ? `Repaired ${l.fixed} pieces. Every checksum matches again.` : `Only ${l.fixed} of ${l.pieces} damaged pieces could be repaired.`)}>Repair</button>}
-              {a.blocks.length > 0 && <button className="button light" disabled={busy} onClick={() => act(call<Listing>(`archives/${a.id}/damage`, {}),
+              {a.blocks.length > 0 && <button className="button light" disabled={busy} onClick={() => act(alter("damage"),
                 (l) => `Overwrote ${bytes(l.bytes ?? 0)} with noise. ${l.damaged.length === 1 ? "One block is" : `${l.damaged.length} blocks are`} damaged.${l.spare ? "" : " There are no spare pieces here, so it cannot be repaired."}`)}>Damage it</button>}
             </div>
           </section>

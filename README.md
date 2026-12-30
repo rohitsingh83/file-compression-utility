@@ -1,5 +1,7 @@
 # Potli पोटली: a file compressor that picks the method for you
 
+**[Try it live](https://potli-file-compressor.vercel.app)** (the first visit after a quiet spell takes a few seconds to start)
+
 Pack a folder and Potli chooses how to shrink each part: text, tables, sound and pictures are all treated differently. Every compression algorithm is written from scratch in Python. A *potli* is the cloth bundle in which Indian grandmothers tie everything up.
 
 ![A folder drawn as cloth, tied into a bundle a quarter of the size](docs/screenshots/packed.jpg)
